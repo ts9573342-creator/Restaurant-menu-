@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tundla Heritage Restaurant — Menu & Order</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Yatra+One&family=Mukta:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#7A2333;
+    --maroon-dark:#5C1A26;
+    --gold:#C9973F;
+    --gold-light:#E9C877;
+    --cream:#F3E9D2;
+    --teal:#1F4B44;
+    --ink:#2B1B17;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--cream);
+    background-image:
+      radial-gradient(circle at 10% 10%, rgba(122,35,51,0.05) 0, transparent 40%),
+      radial-gradient(circle at 90% 30%, rgba(31,75,68,0.06) 0, transparent 40%);
+    font-family:'Mukta', sans-serif;
+    color:var(--ink);
+    padding-bottom:80px;
+  }
+  .arch-top, .arch-bottom{
+    height:26px;
+    background:
+      radial-gradient(circle at 12.5% 0%, transparent 13px, var(--maroon) 14px) top left,
+      radial-gradient(circle at 37.5% 0%, transparent 13px, var(--maroon) 14px) top left,
+      radial-gradient(circle at 62.5% 0%, transparent 13px, var(--maroon) 14px) top left,
+      radial-gradient(circle at 87.5% 0%, transparent 13px, var(--maroon) 14px) top left;
+    background-size:25% 26px;
+    background-repeat:repeat-x;
+  }
+  .arch-bottom{transform:rotate(180deg);}
+
+  header{
+    background:linear-gradient(160deg, var(--maroon) 0%, var(--maroon-dark) 100%);
+    color:var(--cream);
+    text-align:center;
+    padding:50px 20px 36px;
+    position:relative;
+    border-bottom:6px solid var(--gold);
+    overflow:hidden;
+  }
+  header::before, header::after{
+    content:"";
+    position:absolute;
+    top:16px;
+    width:64px;
+    height:64px;
+    border:2px solid var(--gold);
+    border-radius:50% 50% 0 0 / 60% 60% 0 0;
+    opacity:0.5;
+  }
+  header::before{left:5%; transform:rotate(-8deg);}
+  header::after{right:5%; transform:rotate(8deg);}
+  .diya{font-size:26px; display:block; margin-bottom:6px;}
+  .eyebrow{
+    letter-spacing:4px;
+    font-family:'Rajdhani',sans-serif;
+    font-weight:600;
+    font-size:12px;
+    color:var(--gold-light);
+    text-transform:uppercase;
+  }
+  h1{
+    font-family:'Yatra One', cursive;
+    font-size:clamp(2.2rem, 7vw, 3.4rem);
+    margin:8px 0 4px;
+    background:linear-gradient(180deg, #FBE7A6 0%, var(--gold) 55%, #8a611f 100%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    filter:drop-shadow(0 2px 0 rgba(0,0,0,0.35));
+  }
+  .subname{
+    font-family:'Rajdhani', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    letter-spacing:2px;
+    color:var(--cream);
+    opacity:0.9;
+  }
+  .tagline{
+    margin-top:10px;
+    font-size:14px;
+    color:var(--gold-light);
+    font-style:italic;
+  }
+  .est{margin-top:10px;font-size:12px;letter-spacing:2px;color:var(--cream);opacity:0.7;}
+
+  main{max-width:960px; margin:0 auto; padding:20px 16px 40px;}
+
+  .category{margin-top:50px;}
+  .category-head{display:flex; align-items:center; gap:14px; margin-bottom:20px;}
+  .category-head .line{flex:1; height:1px; background:linear-gradient(to right, transparent, var(--gold), transparent);}
+  .category-head h2{font-family:'Yatra One', cursive; color:var(--maroon); font-size:1.6rem; margin:0; white-space:nowrap;}
+
+  .thali-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(250px,1fr)); gap:20px;}
+  .card{
+    background:#fff; border:1px solid rgba(122,35,51,0.15); border-radius:12px;
+    padding:20px 18px 16px; position:relative; box-shadow:0 6px 18px rgba(90,30,30,0.08);
+    display:flex; flex-direction:column; gap:8px;
+  }
+  .card::before{
+    content:""; position:absolute; top:-1px; left:-1px; right:-1px; height:5px;
+    background:repeating-linear-gradient(45deg, var(--gold) 0 8px, var(--maroon) 8px 16px);
+    border-radius:12px 12px 0 0;
+  }
+  .card-name{font-family:'Rajdhani', sans-serif; font-weight:700; font-size:1.1rem; color:var(--maroon-dark);}
+  .card-desc{font-size:0.88rem; line-height:1.5; color:#4a3a34; flex:1;}
+  .price-row{display:flex; align-items:center; justify-content:space-between; margin-top:6px;}
+  .price-seal{
+    background:var(--teal); color:var(--cream); font-family:'Rajdhani', sans-serif; font-weight:700;
+    font-size:0.9rem; padding:4px 12px; border-radius:999px;
+  }
+  .range-note{font-size:0.72rem; color:#8a7a6d; margin-top:-4px;}
+
+  .stepper{display:flex; align-items:center; gap:8px;}
+  .stepper button{
+    width:28px; height:28px; border-radius:50%; border:1px solid var(--maroon);
+    background:#fff; color:var(--maroon); font-weight:700; font-size:16px; cursor:pointer; line-height:1;
+  }
+  .stepper button:active{transform:scale(0.9);}
+  .stepper .qty{min-width:18px; text-align:center; font-weight:700;}
+  .add-btn{
+    background:var(--maroon); color:var(--cream); border:none; padding:7px 16px;
+    border-radius:999px; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:0.85rem;
+    letter-spacing:0.5px; cursor:pointer;
+  }
+  .add-btn:hover{background:var(--maroon-dark);}
+
+  .item-list{display:flex; flex-direction:column;}
+  .item-row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 4px; border-bottom:1px dashed rgba(122,35,51,0.25);}
+  .item-row:last-child{border-bottom:none;}
+  .item-info{flex:1;}
+  .item-name{font-weight:600; font-size:0.98rem;}
+  .item-range{font-size:0.72rem; color:#8a7a6d;}
+  .item-price{font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--maroon); white-space:nowrap;}
+
+  footer{text-align:center; padding:30px 20px 40px; background:var(--teal); color:var(--cream);}
+  footer .fname{font-family:'Yatra One', cursive; font-size:1.3rem; color:var(--gold-light); margin-bottom:6px;}
+  footer p{margin:4px 0; font-size:0.85rem; opacity:0.9;}
+
+  /* Floating cart button */
+  #cartFab{
+    position:fixed; bottom:18px; right:18px; z-index:50;
+    background:var(--maroon); color:var(--cream); border:none; border-radius:999px;
+    padding:14px 20px; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:0.95rem;
+    box-shadow:0 8px 20px rgba(90,20,20,0.35); cursor:pointer; display:flex; align-items:center; gap:8px;
+  }
+  #cartCount{
+    background:var(--gold); color:var(--maroon-dark); border-radius:50%; width:22px; height:22px;
+    display:inline-flex; align-items:center; justify-content:center; font-size:0.8rem;
+  }
+
+  /* Overlay & panels */
+  .overlay{
+    position:fixed; inset:0; background:rgba(20,10,8,0.55); display:none;
+    align-items:flex-end; justify-content:center; z-index:100;
+  }
+  .overlay.show{display:flex;}
+  .panel{
+    background:var(--cream); width:100%; max-width:480px; border-radius:18px 18px 0 0;
+    padding:22px 20px 26px; max-height:85vh; overflow-y:auto; box-shadow:0 -10px 30px rgba(0,0,0,0.3);
+  }
+  .panel h3{font-family:'Yatra One',cursive; color:var(--maroon); margin:0 0 14px;}
+  .cart-row{display:flex; justify-content:space-between; align-items:center; padding:9px 0; border-bottom:1px dashed rgba(122,35,51,0.25); gap:10px;}
+  .cart-row:last-child{border-bottom:none;}
+  .cart-total{display:flex; justify-content:space-between; font-weight:700; font-size:1.05rem; margin-top:14px; color:var(--maroon-dark);}
+  .empty-note{color:#8a7a6d; font-size:0.9rem; text-align:center; padding:20px 0;}
+
+  .field{margin-top:16px;}
+  .field label{display:block; font-family:'Rajdhani',sans-serif; font-weight:600; margin-bottom:6px; color:var(--maroon-dark);}
+  .field input{
+    width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(122,35,51,0.3);
+    font-size:1rem; font-family:'Mukta',sans-serif;
+  }
+  .primary-btn{
+    width:100%; margin-top:18px; background:var(--maroon); color:var(--cream); border:none;
+    padding:14px; border-radius:12px; font-family:'Rajdhani',sans-serif; font-weight:700; font-size:1.05rem;
+    cursor:pointer; letter-spacing:0.5px;
+  }
+  .primary-btn:disabled{opacity:0.6;}
+  .ghost-btn{
+    width:100%; margin-top:10px; background:transparent; color:var(--maroon); border:1px solid var(--maroon);
+    padding:11px; border-radius:12px; font-family:'Rajdhani',sans-serif; font-weight:700; cursor:pointer;
+  }
+  .close-x{position:absolute; top:14px; right:18px; background:none; border:none; font-size:22px; color:var(--maroon); cursor:pointer;}
+  .panel-wrap{position:relative;}
+
+  /* Order tracking */
+  .track-steps{display:flex; justify-content:space-between; margin:26px 0 10px; position:relative;}
+  .track-steps::before{
+    content:""; position:absolute; top:15px; left:8%; right:8%; height:3px; background:#e0d3ba; z-index:0;
+  }
+  .step{flex:1; text-align:center; position:relative; z-index:1;}
+  .dot{
+    width:32px; height:32px; border-radius:50%; background:#e0d3ba; color:#8a7a6d; margin:0 auto 8px;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-family:'Rajdhani',sans-serif;
+    border:3px solid var(--cream); transition:all 0.3s;
+  }
+  .step.active .dot{background:var(--gold); color:var(--maroon-dark);}
+  .step.done .dot{background:var(--teal); color:var(--cream);}
+  .step-label{font-size:0.72rem; font-weight:600; color:var(--ink); font-family:'Rajdhani',sans-serif;}
+  #orderIdShow{font-family:'Rajdhani',sans-serif; font-weight:700; color:var(--maroon); text-align:center; margin-top:4px;}
+  #statusText{text-align:center; font-weight:700; margin-top:14px; color:var(--maroon-dark); font-size:1.1rem;}
+  #statusNote{text-align:center; font-size:0.8rem; color:#8a7a6d; margin-top:6px;}
+
+  @media (max-width:480px){
+    .category-head h2{font-size:1.3rem;}
+    header{padding:40px 14px 30px;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="diya">🪔</span>
+  <div class="eyebrow">Est. Tundla</div>
+  <h1>तुंडला हेरिटेज रेस्टोरेंट</h1>
+  <div class="subname">TUNDLA HERITAGE RESTAURANT</div>
+  <div class="tagline">स्वाद जो विरासत बन जाए — जहाँ हर थाली में परंपरा का स्वाद</div>
+  <div class="est">PURE VEGETARIAN · SINCE HERITAGE</div>
+</header>
+<div class="arch-top"></div>
+
+<main id="menuRoot"></main>
+
+<div class="arch-bottom"></div>
+<footer>
+  <div class="fname">Tundla Heritage Restaurant</div>
+  <p>शुद्ध शाकाहारी भोजन · Pure Vegetarian</p>
+  <p>मेनू में आइटम चुनें, टेबल नंबर डालें और सीधे ऑर्डर करें</p>
+</footer>
+
+<button id="cartFab" onclick="openCart()">🛒 कार्ट <span id="cartCount">0</span></button>
+
+<!-- CART PANEL -->
+<div class="overlay" id="cartOverlay">
+  <div class="panel panel-wrap">
+    <button class="close-x" onclick="closeAll()">✕</button>
+    <h3>आपका ऑर्डर</h3>
+    <div id="cartItems"><div class="empty-note">अभी कार्ट खाली है, मेनू से आइटम जोड़ें।</div></div>
+    <div class="cart-total" id="cartTotalRow" style="display:none;">
+      <span>कुल राशि</span><span id="cartTotalVal">₹0</span>
+    </div>
+    <button class="primary-btn" id="toTableBtn" onclick="openTableModal()" disabled>टेबल नंबर डालें →</button>
+  </div>
+</div>
+
+<!-- TABLE NUMBER PANEL -->
+<div class="overlay" id="tableOverlay">
+  <div class="panel panel-wrap">
+    <button class="close-x" onclick="closeAll()">✕</button>
+    <h3>टेबल नंबर</h3>
+    <div class="field">
+      <label>आपकी टेबल नंबर बताएं</label>
+      <input type="number" id="tableInput" min="1" max="99" placeholder="जैसे: 7">
+    </div>
+    <button class="primary-btn" id="placeOrderBtn" onclick="placeOrder()">ऑर्डर कन्फर्म करें ✅</button>
+    <button class="ghost-btn" onclick="openCart()">← वापस कार्ट पर जाएं</button>
+  </div>
+</div>
+
+<!-- ORDER TRACKING PANEL -->
+<div class="overlay" id="trackOverlay">
+  <div class="panel panel-wrap">
+    <button class="close-x" onclick="closeAll()">✕</button>
+    <h3>ऑर्डर स्टेटस</h3>
+    <div id="orderIdShow"></div>
+    <div class="track-steps">
+      <div class="step" id="stepPlaced"><div class="dot">1</div><div class="step-label">ऑर्डर प्लेस</div></div>
+      <div class="step" id="stepPrep"><div class="dot">2</div><div class="step-label">तैयार हो रहा है</div></div>
+      <div class="step" id="stepDone"><div class="dot">3</div><div class="step-label">पूरा हुआ</div></div>
+    </div>
+    <div id="statusText">ऑर्डर प्लेस हो रहा है...</div>
+    <div id="statusNote">स्टेटस अपने आप अपडेट होता रहेगा</div>
+    <button class="ghost-btn" onclick="closeAll()">बंद करें</button>
+  </div>
+</div>
+
+<script>
+/* ============== CONFIG ============== */
+/* Yaha apna Google Apps Script Web App URL daalo (deployment steps neeche diye hain) */
+const APPS_SCRIPT_URLhttps://script.google.com/macros/s/AKfycbz6gsQLVpL0STJze4rFK-PenOvW1INv99BnJ43YhopR3868o5_7f0CQ4PA1kfmqgNebTw/exec";
+
+/* ============== MENU DATA ============== */
+const MENU = [
+  {cat:"Heritage Thalis & Main Course", type:"card", items:[
+    {id:"t1", name:"Deluxe Thali", desc:"Dal Fry, Mix Veg, Matar Paneer, Rice, 2 Roti, Salad, Papad", price:200, range:"₹180 – ₹220"},
+    {id:"t2", name:"Super Deluxe Thali", desc:"Dal Makhani, Paneer Butter Masala, Jeera Rice, Boondi Raita, Mix Veg, 1 Butter Roti, 1 Butter Naan, Salad, Papad, Ice Cream", price:270, range:"₹250 – ₹290"},
+    {id:"t3", name:"Heritage Special Thali", desc:"Dal Makhani, Mix Veg, Kadai Paneer, Boondi Raita, Veg Pulao, 1 Butter Roti, 1 Butter Naan, Gulab Jamun", price:310, range:"₹290 – ₹340"},
+  ]},
+  {cat:"Paneer & Vegetarian Curries", type:"row", items:[
+    {id:"c1", name:"Paneer Dishes (Kadai / Butter Masala) — per portion", price:200, range:"₹160 – ₹240"},
+    {id:"c2", name:"Vegetarian Curries (Malai Kofta / Chole) — per portion", price:170, range:"₹140 – ₹200"},
+  ]},
+  {cat:"South Indian & Chinese Fast Food", type:"row", items:[
+    {id:"s1", name:"Dosas (Plain / Masala / Butter)", price:130, range:"₹90 – ₹160"},
+    {id:"s2", name:"Uttapam (Veg / Paneer)", price:130, range:"₹110 – ₹150"},
+    {id:"s3", name:"Veg / Paneer Burger", price:90, range:"₹70 – ₹110"},
+    {id:"s4", name:"Pizzas (Margherita / Farmhouse / Paneer)", price:190, range:"₹150 – ₹240"},
+    {id:"s5", name:"Noodles & Fried Rice — per plate", price:150, range:"₹120 – ₹180"},
+    {id:"s6", name:"White / Red Sauce Pasta", price:160, range:"₹140 – ₹180"},
+  ]},
+  {cat:"Starters & Sides", type:"row", items:[
+    {id:"a1", name:"Paneer Tikka / Malai Chaap — per plate", price:190, range:"₹150 – ₹220"},
+    {id:"a2", name:"Veg Pakora / French Fries / Chole Bhature", price:100, range:"₹80 – ₹130"},
+    {id:"a3", name:"Aloo Chatpata / Snacks", price:70, range:"₹60 – ₹90"},
+    {id:"a4", name:"Raita (Boondi / Mix)", price:70, range:"₹60 – ₹80"},
+  ]},
+  {cat:"Breads & Beverages", type:"row", items:[
+    {id:"b1", name:"Tandoori Roti (Plain / Butter)", price:20, range:"₹15 – ₹25"},
+    {id:"b2", name:"Naan (Plain / Butter)", price:50, range:"₹40 – ₹60"},
+    {id:"b3", name:"Lachha Paratha / Stuffed Kulcha", price:60, range:"₹50 – ₹70"},
+    {id:"b4", name:"Cold Coffee / Milkshakes (Oreo, KitKat, Nutella)", price:120, range:"₹90 – ₹150"},
+  ]},
+];
+
+const cart = {}; // id -> qty
+let currentOrderId = null;
+let pollTimer = null;
+
+function itemById(id){
+  for(const sec of MENU){ for(const it of sec.items){ if(it.id===id) return it; } }
+  return null;
+}
+
+function renderMenu(){
+  const root = document.getElementById('menuRoot');
+  root.innerHTML = MENU.map(sec => {
+    const head = `<div class="category-head"><h2>${sec.cat}</h2><div class="line"></div></div>`;
+    if(sec.type === "card"){
+      const cards = sec.items.map(it => `
+        <div class="card">
+          <div class="card-name">${it.name}</div>
+          <div class="range-note">${it.range}</div>
+          <div class="card-desc">${it.desc}</div>
+          <div class="price-row">
+            <span class="price-seal">₹${it.price}</span>
+            <div class="stepper" id="stepper-${it.id}">
+              <button class="add-btn" onclick="addItem('${it.id}')">जोड़ें</button>
+            </div>
+          </div>
+        </div>`).join('');
+      return `<section class="category">${head}<div class="thali-grid">${cards}</div></section>`;
+    } else {
+      const rows = sec.items.map(it => `
+        <div class="item-row">
+          <div class="item-info">
+            <div class="item-name">${it.name}</div>
+            <div class="item-range">${it.range}</div>
+          </div>
+          <div class="item-price">₹${it.price}</div>
+          <div class="stepper" id="stepper-${it.id}">
+            <button class="add-btn" onclick="addItem('${it.id}')">जोड़ें</button>
+          </div>
+        </div>`).join('');
+      return `<section class="category">${head}<div class="item-list">${rows}</div></section>`;
+    }
+  }).join('');
+}
+
+function refreshSteppers(){
+  Object.keys(cart).forEach(id=>{
+    const el = document.getElementById('stepper-'+id);
+    if(!el) return;
+    if(cart[id] > 0){
+      el.innerHTML = `<button onclick="changeQty('${id}',-1)">−</button><span class="qty">${cart[id]}</span><button onclick="changeQty('${id}',1)">+</button>`;
+    } else {
+      el.innerHTML = `<button class="add-btn" onclick="addItem('${id}')">जोड़ें</button>`;
+    }
+  });
+}
+
+function addItem(id){
+  cart[id] = (cart[id]||0) + 1;
+  refreshSteppers();
+  updateCartFab();
+}
+function changeQty(id, delta){
+  cart[id] = (cart[id]||0) + delta;
+  if(cart[id] <= 0) delete cart[id];
+  refreshSteppers();
+  updateCartFab();
+  renderCartPanel();
+}
+
+function updateCartFab(){
+  const count = Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById('cartCount').innerText = count;
+}
+
+function cartTotal(){
+  return Object.entries(cart).reduce((sum,[id,qty])=> sum + itemById(id).price*qty, 0);
+}
+
+function renderCartPanel(){
+  const wrap = document.getElementById('cartItems');
+  const entries = Object.entries(cart);
+  if(entries.length===0){
+    wrap.innerHTML = '<div class="empty-note">अभी कार्ट खाली है, मेनू से आइटम जोड़ें।</div>';
+    document.getElementById('cartTotalRow').style.display='none';
+    document.getElementById('toTableBtn').disabled = true;
+    return;
+  }
+  wrap.innerHTML = entries.map(([id,qty])=>{
+    const it = itemById(id);
+    return `<div class="cart-row">
+      <span>${it.name} × ${qty}</span>
+      <span>₹${it.price*qty}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('cartTotalRow').style.display='flex';
+  document.getElementById('cartTotalVal').innerText = '₹'+cartTotal();
+  document.getElementById('toTableBtn').disabled = false;
+}
+
+function openCart(){
+  renderCartPanel();
+  closeAll();
+  document.getElementById('cartOverlay').classList.add('show');
+}
+function openTableModal(){
+  closeAll();
+  document.getElementById('tableOverlay').classList.add('show');
+}
+function closeAll(){
+  document.getElementById('cartOverlay').classList.remove('show');
+  document.getElementById('tableOverlay').classList.remove('show');
+  document.getElementById('trackOverlay').classList.remove('show');
+}
+
+async function placeOrder(){
+  const table = document.getElementById('tableInput').value;
+  if(!table || table < 1){
+    alert('कृपया सही टेबल नंबर डालें');
+    return;
+  }
+  const btn = document.getElementById('placeOrderBtn');
+  btn.disabled = true;
+  btn.innerText = 'ऑर्डर भेजा जा रहा है...';
+
+  const orderId = 'TH' + Date.now();
+  const itemsText = Object.entries(cart).map(([id,qty])=>{
+    const it = itemById(id);
+    return `${it.name} x${qty}`;
+  }).join(', ');
+  const total = cartTotal();
+
+  const payload = { orderId, table, items: itemsText, total };
+
+  try{
+    await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: {'Content-Type':'text/plain;charset=utf-8'},
+      body: JSON.stringify(payload)
+    });
+  }catch(err){
+    console.error('Order send failed', err);
+  }
+
+  currentOrderId = orderId;
+  btn.disabled = false;
+  btn.innerText = 'ऑर्डर कन्फर्म करें ✅';
+
+  // reset cart
+  for(const k in cart) delete cart[k];
+  refreshSteppers();
+  updateCartFab();
+
+  showTracking();
+}
+
+function showTracking(){
+  closeAll();
+  document.getElementById('trackOverlay').classList.add('show');
+  document.getElementById('orderIdShow').innerText = 'ऑर्डर आईडी: ' + currentOrderId;
+  setStatusUI('Order Placed');
+  if(pollTimer) clearInterval(pollTimer);
+  pollTimer = setInterval(pollS
